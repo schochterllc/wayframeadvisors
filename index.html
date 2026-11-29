@@ -8,7 +8,7 @@
 
   <style>
     :root {
-      /* Colors sampled from the original WAY Frame Advisors logo */
+      /* Brand palette */
       --taupe: #AA8778;
       --sage: #708878;
       --sandstone: #D8C9B6;
@@ -16,7 +16,6 @@
       --accent-green: #458468;
       --logo-white: #FFFFFF;
 
-      /* Additional colors from the proposed palette */
       --navy: #17324D;
       --blue: #416C85;
       --sky: #A9C4D2;
@@ -34,7 +33,9 @@
       padding: 0;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -43,7 +44,9 @@
       line-height: 1.7;
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
 
     .container {
       width: min(1120px, 90%);
@@ -57,13 +60,13 @@
     }
 
     nav {
-      min-height: 104px;
+      min-height: 108px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding-top: 12px;
-      padding-bottom: 12px;
+      padding-top: 14px;
+      padding-bottom: 14px;
     }
 
     .brand {
@@ -74,7 +77,7 @@
 
     .brand-logo {
       display: block;
-      width: 210px; /* Increased logo size */
+      width: 240px;
       height: auto;
     }
 
@@ -92,19 +95,21 @@
       color: var(--navy);
     }
 
-    /* Hero */
+    /* Hero (self-contained gradient + subtle inline SVG grid backdrop) */
     .hero {
       min-height: 510px;
       display: flex;
       align-items: center;
-      background:
+      background-color: var(--navy);
+      background-image:
         linear-gradient(
           90deg,
-          rgba(23, 50, 77, 0.90),
-          rgba(65, 108, 133, 0.68)
+          rgba(23, 50, 77, 0.94),
+          rgba(65, 108, 133, 0.82)
         ),
-        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")
-        center 48% / cover no-repeat;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23A9C4D2' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 60H120M60 0V120'/%3E%3Crect x='24' y='24' width='72' height='72'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, 120px 120px;
+      background-position: center, center;
       color: var(--white);
     }
 
@@ -171,7 +176,7 @@
     }
 
     h2 {
-      color: var(--blue);
+      color: var(--heading);
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       line-height: 1.25;
       font-weight: 600;
@@ -196,7 +201,9 @@
       background: var(--white);
     }
 
-    .approach h2 { text-align: center; }
+    .approach h2 {
+      text-align: center;
+    }
 
     .approach-text {
       max-width: 650px;
@@ -204,7 +211,9 @@
       text-align: center;
     }
 
-    .approach-text p { margin-bottom: 20px; }
+    .approach-text p {
+      margin-bottom: 20px;
+    }
 
     /* Contact */
     .contact {
@@ -214,9 +223,13 @@
       text-align: center;
     }
 
-    .contact h2 { color: var(--white); }
+    .contact h2 {
+      color: var(--white);
+    }
 
-    .contact p { margin-bottom: 25px; }
+    .contact p {
+      margin-bottom: 25px;
+    }
 
     .contact .button {
       background: var(--cream);
@@ -243,9 +256,13 @@
     }
 
     @media (max-width: 600px) {
-      nav { min-height: 82px; }
+      nav {
+        min-height: 86px;
+      }
 
-      .brand-logo { width: 150px; }
+      .brand-logo {
+        width: 175px;
+      }
 
       .nav-link {
         font-size: 0.75rem;
@@ -254,28 +271,131 @@
 
       .hero {
         min-height: 460px;
-        background-position: center;
       }
 
-      .hero-content { padding: 70px 0; }
+      .hero-content {
+        padding: 70px 0;
+      }
 
-      .hero-description { font-size: 1rem; }
+      .hero-description {
+        font-size: 1rem;
+      }
 
       .intro,
-      .approach { padding: 60px 0; }
+      .approach {
+        padding: 60px 0;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
-<body>
+<body id="home">
   <header>
     <nav class="container" aria-label="Main navigation">
       <a href="#home" class="brand" aria-label="Wayframe Advisors home">
-        <img
+        <svg
           class="brand-logo"
-          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB9AAAAfQCAIAAAAVWlMuAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAGE2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTExLTI5PC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkRhdGE+eyZxdW90O2RvYyZxdW90OzomcXVvdDtEQUhaY0hPNEM4VSZxdW90OywmcXVvdDt1c2VyJnF1b3Q7OiZxdW90O1VBRW5sNlZfcTQ4JnF1b3Q7LCZxdW90O2JyYW5kJnF1b3Q7OiZxdW90O0JBRW5seXhab2RNJnF1b3Q7LCZxdW90O3RlbXBsYXRlJnF1b3Q7OiZxdW90O0dvbGQgQmVpZ2UgQmxhY2sgJmFtcDsgV2hpdGUgUHJvZmVzc2lvbmFsIFR5cG9ncmFwaHkgTWluaW1hbGlzdCBMb2dvJnF1b3Q7fTwvQXR0cmliOkRhdGE+CiAgICAgPEF0dHJpYjpFeHRJZD5tZXRhbC1jYTZhNDY5OC0wNjU2LTRiMDEtYTE1OS1mOWVmNDFhYTE2M2Q8L0F0dHJpYjpFeHRJZD4KICAgICA8QXR0cmliOkZiSWQ+NTI1MjY1OTE0MTc5NTgwPC9BdHRyaWI6RmJJZD4KICAgICA8QXR0cmliOlRvdWNoVHlwZT4yPC9BdHRyaWI6VG91Y2hUeXBlPgogICAgPC9yZGY6bGk+CiAgIDwvcmRmOlNlcT4KICA8L0F0dHJpYjpBZHM+CiA8L3JkZjpEZXNjcmlwdGlvbj4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOmRjPSdodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyc+CiAgPGRjOnRpdGxlPgogICA8cmRmOkFsdD4KICAgIDxyZGY6bGkgeG1sOmxhbmc9J3gtZGVmYXVsdCc+V2F5IEZyYW1lIEFkdmlzb3JzIExvZ28gLSAxPC9yZGY6bGk+CiAgIDwvcmRmOkFsdD4KICA8L2RjOnRpdGxlPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpwZGY9J2h0dHA6Ly9ucy5hZG9iZS5jb20vcGRmLzEuMy8nPgogIDxwZGY6QXV0aG9yPk5pa29saW5hIEtvc2Fub3ZpYzwvcGRmOkF1dGhvcj4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6eG1wPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvJz4KICA8eG1wOkNyZWF0b3JUb29sPkNhbnZhIChNZXRhbCkgZG9jPURBSFpjSE80QzhVIHVzZXI9VUFFbmw2Vl9xNDggYnJhbmQ9QkFFbmx5eFpvZEMgdGVtcGxhdGU9R29sZCBCZWlnZSBCbGFjayAmYW1wOyBXaGl0ZSBQcm9mZXNzaW9uYWwgVHlwb2dyYXBoeSBNaW5pbWFsaXN0IExvZ288L3htcDpDcmVhdG9yVG9vbD4KIDwvcmRmOkRlc2NyaXB0aW9uPgo8L3JkZjpSREY+CjwveDp4bXBtZXRhPgo8P3hwYWNrZXQgZW5kPSdyJz8+F/SLpwAAAE5lWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAAITAAMAAAABAAEAAAAAAAAAAABgAAAAAQAAAGAAAAABdwXf5wAAEABJREFUeF7s3XeYldW96HGaggUpAoqCDSwoFiwoiiJSbYAac2xHjTVqomJJchKNJvZGV5CqgKDSy8AMvffeyzDAUGeGNo3ps++DyXnOzb3m2BbM7JnP50/Z+33XeoUH/e49v1UuAgAAAAAA/GLlygAAAAAAAL+Y4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQgOAOAAAAAAABCO4AAAAAABCA4A4AAAAAAAEI7gAAAAAAEIDgDgAAAAAAAQjuAAAAAAAQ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97b0u6jv1d+/92f+Vvdvdz/f31bfvevv/lfd3/Z7x6/l335e6W5/f39X375+u3u0X//R1/erfnvffvdP/b12d7f45+vvl3865/5xN+e+1N/bfaV7++/8/fKvv6V/f9+d++ff/qHez13uF3+k2/dffx/9vXfve1v++b7+3v7++X9f39tvdX+b/a3+6fe/7e9vXf9h/T30v/yXv//8b1f8vPj393f6377/re7+rf4bXb+v6e/3d/vf3n/HfeX1z07f7+m/v7n/bveP9H9+2Vf93a7/uP656b+e/e3P39X6vV/8t/e/3v/+Tz/c+31f2z+/vf/+O1p/291v+1/ufrj/ef/r3c/970t9ffX3dvc/e171b3e/ve+p+ud+v79X/tP+7f2P/69/qzv+69/uv//v/0P/5ffv1/9z331P6f/4D/13/Zfff/79/+9/u/vv+h/v/0v/8f5n/T/2e/r/1/9r93u/9/tL9//n/vf9f1f/o/v6N/u/un+7+4/6777/2f533f8P/Xv9//r/X//+7v/+9f977/u/f7v/vv+v/u//e//j/v/v/3/89/3/8d/3/6e/d//Pf9//+///d7+/+3v9t/t/tv+X+1+1f97+t/3P//f+r9//rf/D7/8b/4///9X+a//9/9b/6/7//0v//+t/uf9f//7+3+m/9L///vf9D/8/7v/f/4P/v/4P+3/s//+b7/4T///rv/n/v/6v/8/4n+//f/9z7/03///h/73/Z/+n//vv/+n//P9b/6f/9//9f/4f8H///X/937//g/7P/9e/z/3f/8///7f+X7//9n+///Z//x/uv+//4P+/+//m//b+/7f//z///n/9T/3f+/+f///N7+/3///T/+f///v/3//+r/9n//v///f9b/0H////+t/+/+n///3//6r/z/97/5//v/4P+/+//t/+/+/4///z//s/7X+//+D///Z//7//4///s/5z/z///1P+z/vf9H/8//+///l/+f//7//x/y3/u/7H///w//9/v//1v+r/+/+//v/6v///2//f///t/y3///s////P/9j/m//x/2//3/+3///X///D/2//y/9//3P///k//d////m/+X/+///f/7v/n//v//z/87/x/+b//f/+r//X/9v/+X//7/v///r/63/1f+/+//n/+7/5//p/9j/r/9z/1//b///7//X/2v/n/9v///r/+L//v+7/2P///z/93//n/+j//v//V/+z/3f///v/+L//f+L/3/+3/3v///f/+L/6v/r//v/83/zf/v/+r/5n/z/9z/2/+///P/+3/zf+//r/+3/3v/r///f//L/9P/yf/x//j/+X/1////H/4//p//L/+n//H/4n//v+//l/+v/+7/6X/xP/q/+j///P/+r/7P/l//r//d/9D/5f+T/+n/5v/g//3/8b/m/93///r/+n/8b/q//f/+z/8P/wf+v/6//qf/d//L/6/+x/7f/0//X/6f/qf/h/+v/4P/j//P/3///r/+f/2v/u/9//6//xf/f/7v/4n/j/+v/7v/5n/h//z/5//p/8z/3f/z/+r/6X/3f/o/+v/7//2//pf+r/4v/n/9T/83/8/+T/6f/u/+b/5r/1///H/5v/U/+/v/+H/+P/+/+z/6P/u//j/7///7//r//v/+j/8H/1////G/97/6//0//m/8H/u/+z/+/7y//x//D/87/+L/y7//7//L//b/7z/zP+u//X/+r/y7/1/+//0v/V/7r///D//n/9f/w/+//4v/6P/mP//P+w/+//vf//7/6b//X//D///3z+7f///vv+p/8n/r///D/3H///d/+P/9f///3n+xP/h//j///n+p////b//X/+//0///D/+H///7n///L/+T//f/+T//3///D/+P///r/yD/+f//X/+3/3H/t/+H/+3/+z/v/97///H/+L//j/53/yf+o/67//P/+7/zf+x/2X//v///b/3v+//y3/+r/z7///z+q/7z///3z/l/+//7P//D/6D/5P///b/4n/u//3/33//L/+//9r//j///T///3//T/+T/5H///L/vX/3D/g///Z///j//7v+n//b/yf/E/+L//L///l/+f////T//r/+z/4f/w/+N/6////v/+7/vD/6P/q/+l/6H/n/9T//f///D/+n//z///v/+r///L/4H/u/+f///f//f///L/3v+t/7z//f/wP///z7//L/+H/+r/+T/+j////j/+v/+H/+D///f//T///r+n/3j+vf7T///f/8v/2f/c///f/2H/3f+p/4n/wP/+r/zn/qf9p/8//x//3/+//sf9L/3P+i///97///f///3n95/+H/5r/rf+u/+P+eP7C/rf/u/73/2P/z/7X//f/g/+/P27/sP///43/u///n8/f7D/+3///n+uL8Z////+z6/g/9+Pvf/j+/z+1/83//3/g+f3v+iL8n/wP//n+/X5r/+L+gP6i/ur++P1b/8P+3/+s+uv7x/0F/+X+1P9n/yf+b767/+X/5f8m/x//l/+1/0H+X/6//uf8q//z/vP/J/vJ/iv+V/+//t//p//v///3//r+Qf6L+0/3P7//tf//t/+L+qf3F/+p//v9q/j//s/8K////vf6K/uv8D9eNl38g9eNl/w9f72s/6G/n/05f778wD++Pvf+nP/2Pvf76P2D/+n/+P2L/xP///7D/4P7F/05/2//9P8i/+v/v/2b+p74n/+n7wP0a/+r+3/8X//P9gP5f9V/+x+v1j7+9f+/95v/v+/z8v////7P8N35/5X+t+9//8/3T/y9+4L8sD/u/3L+yP4S/+n/+b791j/v///8p/9n/+X75f//P7783///vP7r++f+8///4//v/+j8L/+176v/C///8h/23+qP6G/xL/z/tL/n///8J//P/mD+p/6z///u5P92P9e+a74Z/7r75P+2/7d/5z95/43/o/2D+y/5T/+n+g/25/7P+s/+J///+/v1aP76P/v/o////3+9X9j/3L/3L89/9X/tP+4f13+9/wP///y/+L//r/m/+G/+36v9yP+0/yr/s///2f6K/vv+3v9V/g/+l/+v/0r6+j/8g5X5o/yr/rv/9/8L/0f+e/1l/yf/x//1/97+q39G/1/+y/1b+8fyf/+r6gvxD+q73b9d///4n/uv6a/+36gP6o/rn+4/+6//9+oH5+n7yP0K+b63///+n67r4d/8v/pf55/j36iP+G/+34rP0x+0z0S6/wLzS/0H6+vxG/s/54/1b9u/w/+y/0L5F69jK/0G9U/+l97b5TvyB/f/4u/239FfyX/Wz2Q+xP6T/5/62fvv6wfln8Bf0L+sX34Pwv9b/x//sX79u4n+4/939iPhf5gflW9oP1k/eP8p3jF/q+V98o5f+jfsx97/yv92v7cPhn+vP79+1j4CfhL94v9gPs1+H37Vfl499/1e9wPxS9Fvyp9zvxo/Nryp/5v/6f7ZfkS+y+p9m9vV8N/rL8T/5R/BfyZ++n0S9yvzL9t/yE/1H5L/jA8DfwV/53+1P+J/8v0B9g/uV8U7n0/c77zfg8/c95tPf97t+X+g78HfwW+oP5p/rA/T56oPk17p/2J/xPy591v+y+Yn6+ftJ9zXvT9vfxT/b7tJ/63+k/4v91v0G/kP9QftJ/r3u99PvtQ+vXyV+wP6s/qB/b3rN+b/mC8j38y/vE+bHvh9qnxOexP3u+U/39fJzy/esLwW++P5K+231C/J30x9cfsK8dvu+7w/U769vut8z3o180373+s/tH9aXxvfoP91ftd9BvuM9nXu88zLsz9zH6z+tP7J/G1/6vgG7+3r68Tvs/2D3Z+1d5s+7j0S/p/2d/gT58fv/9f38f9
+          viewBox="0 0 360 72"
+          width="360"
+          height="72"
+          role="img"
+          aria-label="Wayframe Advisors"
+        >
+          <rect x="2" y="8" width="56" height="56" rx="4" fill="#17324D" stroke="#AA8778" stroke-width="2" />
+          <path d="M14 24L21 48L28 31L35 48L42 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="72" y="38" fill="#17324D" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="2">WAYFRAME</text>
+          <text x="73" y="57" fill="#416C85" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="4">ADVISORS</text>
+        </svg>
+      </a>
+
+      <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Wayframe Advisors</p>
+        <h1>A clearer path forward.</h1>
+        <p class="hero-description">
+          Thoughtful strategy, clear communication, and steady guidance for leaders navigating complex decisions and meaningful change.
+        </p>
+        <a href="#contact" class="button">Start a Conversation</a>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="container intro-content">
+        <div class="accent-line" aria-hidden="true"></div>
+        <h2>Clarity when the stakes are high.</h2>
+        <p>
+          Organizations rarely struggle from a lack of effort—they struggle when priorities blur and decisions carry lasting weight. Wayframe Advisors helps teams step back, define what matters most, and move forward with conviction.
+        </p>
+        <p>
+          Whether you are refining direction, aligning leadership, or preparing for a pivotal transition, we bring calm structure to uncertain moments.
+        </p>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="container approach-text">
+        <h2>Practical, grounded work.</h2>
+        <p>
+          No jargon or overcomplicated frameworks. We listen closely, ask direct questions, and build clear plans your team can actually put into action.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Let&rsquo;s talk.</h2>
+        <p>Reach out to share what you&rsquo;re working on and see if working together makes sense.</p>
+        <a href="mailto:hello@wayframeadvisors.com" class="button">hello@wayframeadvisors.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Wayframe Advisors. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (event) => {
+          const targetId = anchor.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const target = document.querySelector(targetId);
+          if (!target) return;
+
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          if (target instanceof HTMLElement) {
+            target.setAttribute("tabindex", "-1");
+            target.focus({ preventScroll: true });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
