@@ -8,23 +8,12 @@
 
   <style>
     :root {
-      /* Brand palette */
-      --taupe: #AA8778;
-      --sage: #708878;
-      --sandstone: #D8C9B6;
-      --cream: #F7F2E8;
-      --accent-green: #458468;
-      --logo-white: #FFFFFF;
-
       --navy: #17324D;
       --blue: #416C85;
-      --sky: #A9C4D2;
+      --cream: #F7F2E8;
       --charcoal: #262C30;
       --white: #FFFEFB;
-
-      --text: var(--charcoal);
-      --heading: var(--blue);
-      --border: var(--sandstone);
+      --border: #E3E9EE;
     }
 
     * {
@@ -39,7 +28,7 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
+      color: var(--charcoal);
       background: var(--white);
       line-height: 1.7;
     }
@@ -53,20 +42,19 @@
       margin: 0 auto;
     }
 
-    /* Navigation and logo */
+    /* Header & navigation */
     header {
       background: var(--white);
       border-bottom: 1px solid var(--border);
     }
 
     nav {
-      min-height: 108px;
+      min-height: 86px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding-top: 14px;
-      padding-bottom: 14px;
+      justify-content: flex-start;
+      gap: 28px;
+      padding: 10px 0;
     }
 
     .brand {
@@ -77,8 +65,8 @@
 
     .brand-logo {
       display: block;
-      width: 240px;
-      height: auto;
+      width: 285px;
+      height: 300px;
     }
 
     .nav-link {
@@ -95,21 +83,19 @@
       color: var(--navy);
     }
 
-    /* Hero (self-contained gradient + subtle inline SVG grid backdrop) */
+    /* Hero section */
     .hero {
       min-height: 510px;
       display: flex;
       align-items: center;
-      background-color: var(--navy);
-      background-image:
+      background:
         linear-gradient(
           90deg,
-          rgba(23, 50, 77, 0.94),
-          rgba(65, 108, 133, 0.82)
+          rgba(23, 50, 77, 0.90),
+          rgba(65, 108, 133, 0.68)
         ),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23A9C4D2' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M0 60H120M60 0V120'/%3E%3Crect x='24' y='24' width='72' height='72'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, 120px 120px;
-      background-position: center, center;
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85")
+        center 48% / cover no-repeat;
       color: var(--white);
     }
 
@@ -147,7 +133,7 @@
       display: inline-block;
       padding: 13px 25px;
       background: var(--cream);
-      color: var(--charcoal);
+      color: var(--navy);
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 1px;
@@ -158,9 +144,9 @@
 
     .button:hover,
     .button:focus-visible {
-      background: var(--sandstone);
-      border-color: var(--sandstone);
-      color: var(--charcoal);
+      background: var(--white);
+      border-color: var(--white);
+      color: var(--navy);
     }
 
     /* Introduction */
@@ -176,7 +162,7 @@
     }
 
     h2 {
-      color: var(--heading);
+      color: var(--navy);
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       line-height: 1.25;
       font-weight: 600;
@@ -218,7 +204,7 @@
     /* Contact */
     .contact {
       padding: 65px 0;
-      background: var(--blue);
+      background: var(--navy);
       color: var(--white);
       text-align: center;
     }
@@ -231,23 +217,14 @@
       margin-bottom: 25px;
     }
 
-    .contact .button {
-      background: var(--cream);
-      color: var(--charcoal);
-      border-color: var(--cream);
-    }
-
+    /* Footer */
     footer {
       padding: 24px 0;
-      background: var(--sandstone);
+      background: var(--white);
+      border-top: 1px solid var(--border);
       color: var(--charcoal);
       text-align: center;
       font-size: 0.85rem;
-    }
-
-    footer a {
-      color: var(--charcoal);
-      text-decoration: none;
     }
 
     :focus-visible {
@@ -257,11 +234,12 @@
 
     @media (max-width: 600px) {
       nav {
-        min-height: 86px;
+        min-height: 74px;
+        gap: 16px;
       }
 
       .brand-logo {
-        width: 175px;
+        width: 210px;
       }
 
       .nav-link {
@@ -271,6 +249,7 @@
 
       .hero {
         min-height: 460px;
+        background-position: center;
       }
 
       .hero-content {
@@ -305,19 +284,11 @@
   <header>
     <nav class="container" aria-label="Main navigation">
       <a href="#home" class="brand" aria-label="Wayframe Advisors home">
-        <svg
+        <img
           class="brand-logo"
-          viewBox="0 0 360 72"
-          width="360"
-          height="72"
-          role="img"
-          aria-label="Wayframe Advisors"
+          src="https://raw.githubusercontent.com/schochterllc/wayframeadvisors/main/Way%20Frame%20Advisors%20Logo.svg"
+          alt="Wayframe Advisors Logo"
         >
-          <rect x="2" y="8" width="56" height="56" rx="4" fill="#17324D" stroke="#AA8778" stroke-width="2" />
-          <path d="M14 24L21 48L28 31L35 48L42 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <text x="72" y="38" fill="#17324D" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="2">WAYFRAME</text>
-          <text x="73" y="57" fill="#416C85" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="4">ADVISORS</text>
-        </svg>
       </a>
 
       <a href="#contact" class="nav-link">CONTACT</a>
@@ -374,28 +345,7 @@
   </footer>
 
   <script>
-    (function () {
-      const yearEl = document.getElementById("year");
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
-
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", (event) => {
-          const targetId = anchor.getAttribute("href");
-          if (!targetId || targetId === "#") return;
-          const target = document.querySelector(targetId);
-          if (!target) return;
-
-          event.preventDefault();
-          target.scrollIntoView({ behavior: "smooth" });
-          if (target instanceof HTMLElement) {
-            target.setAttribute("tabindex", "-1");
-            target.focus({ preventScroll: true });
-          }
-        });
-      });
-    })();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
